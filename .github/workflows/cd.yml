@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: valomedia/github-workflows/.github/workflows/scheduled-sftp-release.yml@dced356558fff409addc69828448854793927b4f # v1.3.0
+    uses: valomedia/github-workflows/.github/workflows/scheduled-sftp-release.yml@c36054bc7803d573e69f4b97ba53d25ef4f66970 # v2.0.0
     with:
       ci-workflow: ci.yml
       build-command: npm run build
