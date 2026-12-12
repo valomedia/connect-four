@@ -1,6 +1,6 @@
 {
   "name": "${containerWorkspaceFolderBasename}",
-  "image": "mcr.microsoft.com/devcontainers/base:2-debian12",
+  "image": "mcr.microsoft.com/devcontainers/base:2-debian13",
   "features": {
     "ghcr.io/devcontainers/features/node:2": {
       "version": "26"
