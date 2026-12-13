@@ -14,8 +14,10 @@
 - `npm run dev` - start the Vite development server.
 - `NODE_ENV=test npm run test` - run the Vitest test suite once.
 - `npm run test:integration` - run the Playwright browser integration tests.
-- `npm run lint` - run ESLint across the repository.
+- `npm run lint` - run ESLint and check that API documentation is up to date.
 - `npm run docs` - validate doc-comments and regenerate `docs/api/` with TypeDoc.
+- `npm run docs:check` - generate TypeDoc output in a temporary directory and compare it with `docs/api/`,
+  failing for missing, outdated, or extra pages without modifying the working tree or Git index.
 - `npm run build` - run TypeScript project builds and create the Vite production build.
 - `npm run preview` - preview the built Vite app locally after a build.
 
@@ -55,7 +57,10 @@
 - Run `npm run test:integration` for end-to-end browser coverage.
 - Run `npm run lint` for TypeScript,
   React,
-  and hook rule checks.
+  hook rule checks,
+  and API documentation validation.
+  CI uses this same command;
+  run `npm run docs` and include the regenerated docs in your commit if the comparison fails.
 - Run `npm run build` when changes affect TypeScript types,
   Vite config,
   public assets,
