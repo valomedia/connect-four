@@ -9,7 +9,8 @@
     "docs:check": "sh scripts/check-docs.sh",
     "prepare": "git config core.hooksPath .githooks",
     "build": "tsc -b && vite build",
-    "lint": "eslint . && npm run docs:check",
+    "check": "npm run docs:check",
+    "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
     "test:integration": "playwright test"
