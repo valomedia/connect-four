@@ -1,0 +1,18 @@
+name: CD
+
+on:
+  schedule:
+    - cron: '0 0 * * 2'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release:
+    uses: valomedia/github-workflows/.github/workflows/sematic-release.yml@8b4422eb6b4ab2c287607ef6a008867454a8e271 # v3.0.1
+    with:
+      ci-workflow: ci.yml
+      # Keep source-only releases; the v1.0.0 baseline has no build archives.
+      build-artifact-path: ''
