@@ -52,6 +52,17 @@
 - TypeDoc validates doc-comments for its default set of required declarations.
   `typedoc.json` excludes the mounting entry point and tests.
 
+## Releases
+- `.github/workflows/cd.yml` calls the shared `sematic-release.yml` workflow
+  (the upstream filename intentionally has that spelling).
+  Its locked tooling owns release rules;
+  caller-side semantic-release configuration and `package.json` versions are not used.
+- Keep build-asset uploads disabled unless the selected baseline release has both required archives.
+  The `v1.0.0` baseline is source-only.
+- `docs/release-migration.md` records the historical tag replacements,
+  including the reassigned `v0.1.0` tag.
+  Do not restore superseded tags from an old clone.
+
 ## Testing
 - Run `NODE_ENV=test npm run test` for component and game behavior changes.
 - Run `npm run test:integration` for end-to-end browser coverage.
